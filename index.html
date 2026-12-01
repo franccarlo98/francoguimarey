@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Franco Guimarey · Director de arte</title>
+<meta name="description" content="Portafolio de Franco Guimarey, director de arte en Lima: experiencias de marca, eventos, stands y branding.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Propuesta 2: índice tipográfico con vista previa al pasar el mouse; cada proyecto es un caso con ficha fija a la izquierda y sus imágenes completas (sin zoom) entrando al scroll a la derecha. */
+:root{
+  --bg:#FFFFFF; --soft:#F3F3F0; --fg:#161616; --muted:#6E6E6A; --line:#E4E4E0;
+  --sans:"Archivo","Arial Narrow",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --geist:"Geist","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.7,0,.2,1);
+  --gut:max(16px,3vw);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+img{display:block;max-width:100%}
+.lab{font-family:var(--mono);font-size:12px;letter-spacing:.01em;color:var(--muted)}
+.up{text-transform:uppercase;letter-spacing:.06em}
+
+/* header */
+header.top{position:fixed;inset:0 0 auto;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-top:env(safe-area-inset-top,0px)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:64px}
+.mark{font-weight:800;font-stretch:120%;font-size:16px;letter-spacing:.04em;line-height:1}
+.clock{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;display:flex;gap:8px;align-items:center}
+.dot{width:6px;height:6px;border-radius:50%;background:#1DB954;animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+header nav{display:flex;gap:6px}
+header nav a{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-family:var(--mono);font-size:12px;text-transform:lowercase;transition:background .2s,color .2s,border-color .2s}
+header nav a:hover,header nav a.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+/* barra de progreso */
+.prog{position:fixed;inset:0 0 auto;height:2px;z-index:30;background:var(--fg);transform-origin:left;transform:scaleX(0)}
+
+/* hero + índice */
+.hero{padding-top:120px}
+.hero-row{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
+.hero-row .r{text-align:right}
+.name{margin:40px 0 0;font-family:var(--geist);font-weight:500;font-size:clamp(56px,12.4vw,190px);line-height:.9;letter-spacing:-.072em;text-transform:uppercase}
+.name span{display:block}
+.name span + span{text-align:right}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:40px;flex-wrap:wrap}
+.intro p{margin:0;font-family:var(--mono);font-size:clamp(13px,1.1vw,15px);line-height:1.6;color:var(--muted);max-width:56ch}
+.index{padding-top:clamp(72px,9vw,140px)}
+.rows{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--fg)}
+.rows a{display:grid;grid-template-columns:56px minmax(0,1fr) 220px 140px 32px;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);transition:opacity .35s}
+.rows b{font-weight:400;font-stretch:100%;text-transform:uppercase;font-size:clamp(30px,4.6vw,78px);line-height:1;letter-spacing:-.03em;transition:transform .5s var(--ease)}
+.rows .r-a{font-family:var(--mono);font-size:18px;text-align:right;transition:transform .4s var(--ease)}
+.rows:hover a{opacity:.22}
+.rows a:hover,.rows a:focus-visible{opacity:1}
+.rows a:hover b{transform:translateX(14px)}
+.rows a:hover .r-a{transform:translateX(-6px)}
+.peek{position:fixed;left:0;top:0;width:clamp(220px,22vw,340px);aspect-ratio:20/19;z-index:25;pointer-events:none;opacity:0;transition:opacity .3s;overflow:hidden;background:var(--soft)}
+.peek.on{opacity:1}
+.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.peek img.on{opacity:1}
+
+/* cifras */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(96px,10vw,160px)}
+.num{padding:24px 16px 24px 0;min-width:0}
+.num + .num{padding-left:16px;border-left:1px solid var(--line)}
+.num b{display:block;font-weight:400;font-stretch:100%;letter-spacing:-.03em;font-size:clamp(36px,4.4vw,66px);line-height:1;font-variant-numeric:tabular-nums}
+.num span{display:block;margin-top:10px;font-size:14px;color:var(--muted);line-height:1.35}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.sh h2{margin:0;font-family:var(--mono);font-weight:500;font-size:clamp(13px,1.1vw,15px);text-transform:lowercase}
+.work-h{padding-top:clamp(120px,12vw,180px)}
+.divider{display:flex;justify-content:space-between;border-top:1px solid var(--fg);padding-top:14px;margin-top:24px}
+
+/* caso */
+.pj-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,72px);padding-top:clamp(72px,8vw,120px);padding-bottom:clamp(56px,6vw,96px)}
+.side{position:sticky;top:96px;align-self:start;display:grid;gap:0}
+.side-top{display:flex;align-items:baseline;gap:10px;margin-bottom:18px}
+.pj-n{font-weight:400;font-stretch:100%;letter-spacing:-.04em;font-size:clamp(64px,7.4vw,128px);line-height:.85;font-variant-numeric:tabular-nums}
+.side h3{margin:12px 0 16px;font-weight:400;font-stretch:100%;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(28px,2.9vw,48px);line-height:1}
+.side p{margin:0;font-size:15.5px;color:#3E3E3B;max-width:42ch}
+.chips{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted)}
+.chips li.on{border-color:var(--fg);color:var(--fg)}
+.toc{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.toc li{display:flex;gap:12px;font-family:var(--mono);font-size:12px;color:#A3A39E;padding:7px 0;border-bottom:1px solid var(--line);transition:color .3s,padding .4s var(--ease)}
+.toc li span{font-variant-numeric:tabular-nums}
+.toc li.on{color:var(--fg);padding-left:10px}
+.bar{height:2px;background:var(--line);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--fg);transform-origin:left;transform:scaleX(0)}
+.imgs{display:grid;gap:clamp(16px,2vw,28px)}
+.row.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,24px)}
+.f{margin:0}
+.m{overflow:hidden;background:var(--soft);clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--ease)}
+.f.in .m{clip-path:inset(0)}
+.m img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.f figcaption{display:flex;gap:12px;margin-top:10px}
+.f figcaption span{color:var(--fg);font-variant-numeric:tabular-nums}
+.pj + .pj::before{content:"";display:block;height:1px;background:var(--line);margin-inline:max(var(--gut),env(safe-area-inset-left,0px))}
+
+/* flujo, marcas, sobre mí, contacto */
+section.blk{padding-top:clamp(120px,14vw,200px)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--fg);margin-top:28px}
+.step{padding:16px 16px 0 0;min-width:0}
+.step + .step{padding-left:16px;border-left:1px solid var(--line)}
+.step b{display:block;font-weight:500;font-size:clamp(17px,1.5vw,21px);line-height:1.2;margin-top:28px;letter-spacing:-.02em}
+.step.ai b::before{content:"";display:inline-block;width:8px;height:8px;background:var(--fg);margin-right:8px;vertical-align:middle;border-radius:50%}
+.marq{overflow:hidden;margin-top:28px;border-block:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq ul{list-style:none;margin:0;padding:0;display:flex;width:max-content;animation:marq 45s linear infinite}
+.marq:hover ul{animation-play-state:paused}
+.marq li{flex:none;width:clamp(140px,13vw,210px);height:clamp(84px,7vw,112px);display:flex;align-items:center;justify-content:center;padding:0 3.4vw}
+.marq img{max-width:100%;max-height:32%;width:auto;height:auto;object-fit:contain;opacity:.6;transition:opacity .25s}
+.marq li:hover img{opacity:1}
+.marq img[alt="Real Plaza"],.marq img[data-a="Real Plaza"]{max-height:52%}
+@keyframes marq{to{transform:translateX(-50%)}}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:28px}
+.about h2{margin:0 0 24px;font-weight:400;font-stretch:100%;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(40px,4.8vw,74px);line-height:1}
+.about p{margin:0;font-size:18px;line-height:1.5;color:#3E3E3B;max-width:40ch}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pill{font-family:var(--mono);font-size:13px;border:1px solid #D6D6D1;border-radius:999px;color:var(--fg);padding:6px 16px;transition:border-color .2s}
+.pill:hover{border-color:var(--fg)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding-block:16px;border-top:1px solid #DADAD5}
+.tl li:last-child{border-bottom:1px solid #DADAD5}
+.tl b{font-weight:500;font-size:18px;letter-spacing:-.01em}
+.tl small{grid-column:1/-1;color:var(--muted);font-size:14.5px}
+.tl .lab{font-variant-numeric:tabular-nums}
+.tl-h{display:block;margin:0 0 12px}
+.tl-h.f{margin-top:44px}
+.tl.xp li{align-items:start;padding-block:20px}
+.tl.xp small{grid-column:auto;display:grid;gap:4px;margin-top:8px}
+.tl.xp small span{display:flex;align-items:center;gap:10px}
+.sq{flex:none;width:7px;height:7px;background:#A3A39E}
+.sq.on{background:var(--fg)}
+.dur{text-align:right;display:grid;justify-items:end;gap:2px}
+.dur strong{font-weight:400;font-stretch:100%;letter-spacing:-.03em;font-size:clamp(30px,2.9vw,42px);line-height:1;font-variant-numeric:tabular-nums}
+.dur strong u{text-decoration:none;font-family:var(--mono);font-weight:400;font-stretch:100%;font-size:12px;color:var(--muted);margin:0 10px 0 5px;vertical-align:.25em}
+.dur strong u:last-child{margin-right:0}
+footer{padding-block:clamp(120px,14vw,200px) 40px}
+footer h2{margin:14px 0 36px;font-family:var(--geist);font-weight:500;font-size:clamp(56px,12vw,184px);line-height:.9;letter-spacing:-.072em;text-transform:uppercase}
+.talk{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.talk-arrow{flex:none;width:clamp(56px,10vw,160px);height:auto;transition:transform .35s var(--ease)}
+.talk:hover .talk-arrow{transform:translate(8px,-8px)}
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:20px}
+.contact .v{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:6px;font-size:18px;overflow-wrap:anywhere}
+.contact a:hover{text-decoration:underline;text-underline-offset:4px}
+button.copy{font-family:var(--mono);font-size:11px;background:none;border:1px solid var(--line);border-radius:999px;color:var(--muted);padding:3px 10px;cursor:pointer}
+button.copy:hover{border-color:var(--fg);color:var(--fg)}
+.fine{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:72px}
+
+@media (max-width:960px){
+  .pj-in{grid-template-columns:1fr}
+  .side{position:relative;top:0}
+  .toc,.bar{display:none}
+  .rows a{grid-template-columns:44px minmax(0,1fr) 32px}
+  .rows .r-c,.rows .r-y{display:none}
+  .peek{display:none}
+}
+@media (max-width:720px){
+  .clock{display:none}
+  header nav a{padding:6px 10px}
+  header nav a:first-child{display:none}
+  .hero{padding-top:96px}
+  .row.two{grid-template-columns:1fr}
+  .nums{grid-template-columns:1fr 1fr}
+  .num:nth-child(3){padding-left:0;border-left:0}
+  .num:nth-child(n+3){border-top:1px solid var(--line)}
+  .flow,.about,.contact{grid-template-columns:1fr}
+  .step,.step+.step{padding:14px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .step b{margin-top:6px}
+}
+@media (hover:none){.peek{display:none}.rows:hover a{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .m{clip-path:none!important;transition:none!important}
+  .marq ul{animation:none;flex-wrap:wrap;width:auto}
+  .dot{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"></div>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#inicio">FG®</a>
+  <div class="clock"><span class="dot" aria-hidden="true"></span><span>Lima</span><span id="clock">--:--:--</span></div>
+  <nav aria-label="Secciones"><a class="on" href="#inicio">Inicio</a><a href="#trabajo">Trabajo</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+<div class="peek" aria-hidden="true"></div>
+
+<main id="inicio">
+  <section class="wrap hero">
+    <div class="hero-row"><span class="lab up">Portafolio / 2026</span><span class="lab r">Dirección de arte<br>Experiencias de marca &amp; branding</span></div>
+    <h1 class="name"><span>Franco</span><span>Guimarey</span></h1>
+    <div class="intro">
+      <p>Dirijo experiencias de marca, eventos y stands para Latinoamérica. Con estrategia, criterio visual e IA aplicada.</p>
+      <span class="lab">↓ 11 proyectos</span>
+    </div>
+    <div class="index">
+      <div class="sh"><h2>[ Índice ]</h2><span class="lab">Pasa el mouse para ver · clic para entrar</span></div>
+      <ol class="rows">
+<li><a href="#p-omen" data-img="img/v2/omen-cover2.jpg"><span class="lab">01</span><b>Grupo OMEN</b><span class="lab r-c">Rebranding de agencia</span><span class="lab r-y">2026</span><span class="r-a" aria-hidden="true">→</span></a></li>
+<li><a href="#p-byd" data-img="img/v2/byd-cover2.jpg"><span class="lab">02</span><b>BYD</b><span class="lab r-c">Lanzamiento</span><span class="lab r-y">Perú · 2026</span><span class="r-a" aria-hidden="true">→</span></a></li>
+<li><a href="#p-meli" data-img="img/v2/meli-cover2.jpg"><span class="lab">03</span><b>Mercado Ads</b><span class="lab r-c">Kick Off</span><span class="lab r-y">Colombia · 2026</span><span class="r-a" aria-hidden="true">→</span></a></li>
+<li><a href="#p-loreal" data-img="img/v2/loreal-cover2.jpg"><span class="lab">04</span><b>L’Oréal</b><span class="lab r-c">Evento internacional</span><span class="lab r-y">Perú · 2026</span><span class="r-a" aria-hidden="true">→</span></a></li>
+<li><a href="#p-ker" data-img="img/v2/ker-cover2.jpg"><span class="lab">05</span><b>Kérastase</b><span class="lab r-c">Experiencia navideña</span><span class="lab r-y">2026</span><span class="r-a" aria-hidden="true">→</span></a></li>
+<li><a href="#p-euc" data-img="img/v2/euc-cover2.jpg"><span class="lab">06</span><b>Eucerin</b><span class="lab r-c">Activaciones</span><span class="lab r-y">Perú · 2026</span><span class="r-a" aria-hidden="true">→</span></a></li>
+<li><a href="#p-banbif" data-img="img/v2/banbif-cover2.jpg"><span class="lab">07</span><b>BanBif</b><span class="lab r-c">Comunicación interna</span><span class="lab r-y">Perú · 2024</span><span class="r-a" aria-hidden="true">→</span></a></li>
+<li><a href="#p-balto" data-img="img/v2/balto-cover2.jpg"><span class="lab">08</span><b>Balto</b><span class="lab r-c">Branding</span><span class="lab r-y">Identidad + web</span><span class="r-a" aria-hidden="true">→</span></a></li>
+<li><a href="#p-mfb" data-img="img/v2/mfb-cover3.jpg"><span class="lab">09</span><b>Men’s Fashion Box</b><span class="lab r-c">Branding</span><span class="lab r-y">E-commerce + retail</span><span class="r-a" aria-hidden="true">→</span></a></li>
+<li><a href="#p-tibio" data-img="img/v2/tibio-cover2.jpg"><span class="lab">10</span><b>Nada Tibio</b><span class="lab r-c">Digital</span><span class="lab r-y">Sistema de interfaz</span><span class="r-a" aria-hidden="true">→</span></a></li>
+<li><a href="#p-verdi" data-img="img/v2/verdi-cover2.jpg"><span class="lab">11</span><b>Verdiaria</b><span class="lab r-c">Branding</span><span class="lab r-y">Identidad + campaña</span><span class="r-a" aria-hidden="true">→</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="nums" aria-label="En cifras">
+      <div class="num"><b>+450</b><span>proyectos y entregables al año</span></div>
+      <div class="num"><b>12</b><span>proyectos ganados en un mes (abril 2026)</span></div>
+      <div class="num"><b>2D · 3D</b><span>equipo multidisciplinario a cargo: diseño gráfico, 3D y audiovisual</span></div>
+      <div class="num"><b>6</b><span>países, un mismo criterio: diseño para culturas distintas</span></div>
+    </div>
+  </div>
+
+  <section id="trabajo">
+    <div class="wrap work-h sh"><h2>[ Trabajo seleccionado ]</h2><span class="lab">Experiencias · 01 — 07</span></div>
+
+<article class="pj" id="p-omen" data-n="01">
+  <div class="pj-in wrap">
+    <aside class="side">
+      <div class="side-top"><span class="pj-n">01</span><span class="lab">/ 11</span></div>
+      <span class="lab up">Grupo OMEN · Manual de Marca 2026</span>
+      <h3>Hacemos que suceda</h3>
+      <p>Identidad visual y tono de comunicación de Grupo OMEN: logotipo, el destello como isotipo, color, tipografía y aplicaciones en redes, web, papelería y merchandising.</p>
+      <ul class="chips"><li>Rebranding de agencia</li><li>2026</li><li class="on">Dirección de arte</li></ul>
+      <ol class="toc"><li data-i="0"><span>01</span>Merchandising</li><li data-i="1"><span>02</span>Logotipo · positivo y negativo</li><li data-i="2"><span>03</span>El destello · isotipo</li><li data-i="3"><span>04</span>Paleta de color</li><li data-i="4"><span>05</span>Aplicación en redes</li><li data-i="5"><span>06</span>Web</li></ol>
+      <div class="bar" aria-hidden="true"><i></i></div>
+    </aside>
+    <div class="imgs"><div class="row one"><figure class="f" data-i="0"><div class="m"><img src="img/v2/omen-06.jpg" alt="Hacemos que suceda — Merchandising" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>01 / 06</span>Merchandising</figcaption></figure></div><div class="row two"><figure class="f" data-i="1"><div class="m"><img src="img/v2/omen-01.jpg" alt="Hacemos que suceda — Logotipo · positivo y negativo" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>02 / 06</span>Logotipo · positivo y negativo</figcaption></figure><figure class="f" data-i="2"><div class="m"><img src="img/v2/omen-02.jpg" alt="Hacemos que suceda — El destello · isotipo" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>03 / 06</span>El destello · isotipo</figcaption></figure></div><div class="row one"><figure class="f" data-i="3"><div class="m"><img src="img/v2/omen-03.jpg" alt="Hacemos que suceda — Paleta de color" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>04 / 06</span>Paleta de color</figcaption></figure></div><div class="row two"><figure class="f" data-i="4"><div class="m"><img src="img/v2/omen-04.jpg" alt="Hacemos que suceda — Aplicación en redes" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>05 / 06</span>Aplicación en redes</figcaption></figure><figure class="f" data-i="5"><div class="m"><img src="img/v2/omen-05.jpg" alt="Hacemos que suceda — Web" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>06 / 06</span>Web</figcaption></figure></div></div>
+  </div>
+</article>
+
+<article class="pj" id="p-byd" data-n="02">
+  <div class="pj-in wrap">
+    <aside class="side">
+      <div class="side-top"><span class="pj-n">02</span><span class="lab">/ 11</span></div>
+      <span class="lab up">BYD · Atto 8</span>
+      <h3>The Power of Freedom</h3>
+      <p>Lanzamiento del BYD Atto 8 construido alrededor de la libertad, la energía y la autonomía: escenario, volumétrico de marca, develado del vehículo, acceso y photo opportunity.</p>
+      <ul class="chips"><li>Lanzamiento</li><li>Perú · 2026</li><li class="on">Dirección visual</li></ul>
+      <ol class="toc"><li data-i="0"><span>01</span>Escenario · render</li><li data-i="1"><span>02</span>Escenario · fotografía</li><li data-i="2"><span>03</span>Volumétrico BYD · render</li><li data-i="3"><span>04</span>Vista aérea del evento · fotografía</li><li data-i="4"><span>05</span>Develado del vehículo</li><li data-i="5"><span>06</span>Acceso al evento · render</li></ol>
+      <div class="bar" aria-hidden="true"><i></i></div>
+    </aside>
+    <div class="imgs"><div class="row one"><figure class="f" data-i="0"><div class="m"><img src="img/v2/byd-01.jpg" alt="The Power of Freedom — Escenario · render" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>01 / 06</span>Escenario · render</figcaption></figure></div><div class="row two"><figure class="f" data-i="1"><div class="m"><img src="img/v2/byd-f2.jpg" alt="The Power of Freedom — Escenario · fotografía" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>02 / 06</span>Escenario · fotografía</figcaption></figure><figure class="f" data-i="2"><div class="m"><img src="img/v2/byd-02.jpg" alt="The Power of Freedom — Volumétrico BYD · render" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>03 / 06</span>Volumétrico BYD · render</figcaption></figure></div><div class="row one"><figure class="f" data-i="3"><div class="m"><img src="img/v2/byd-f1.jpg" alt="The Power of Freedom — Vista aérea del evento · fotografía" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>04 / 06</span>Vista aérea del evento · fotografía</figcaption></figure></div><div class="row two"><figure class="f" data-i="4"><div class="m"><img src="img/v2/byd-03.jpg" alt="The Power of Freedom — Develado del vehículo" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>05 / 06</span>Develado del vehículo</figcaption></figure><figure class="f" data-i="5"><div class="m"><img src="img/v2/byd-05.jpg" alt="The Power of Freedom — Acceso al evento · render" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>06 / 06</span>Acceso al evento · render</figcaption></figure></div></div>
+  </div>
+</article>
+
+<article class="pj" id="p-meli" data-n="03">
+  <div class="pj-in wrap">
+    <aside class="side">
+      <div class="side-top"><span class="pj-n">03</span><span class="lab">/ 11</span></div>
+      <span class="lab up">Mercado Libre · Mercado Ads</span>
+      <h3>Beyond The Tape</h3>
+      <p>Sistema visual del Kick Off Colombia 2026 aplicado a pórtico de ingreso, plenaria, networking, kit de bienvenida, photo opportunity y brand box.</p>
+      <ul class="chips"><li>Kick Off</li><li>Colombia · 2026</li><li class="on">Dirección de arte</li></ul>
+      <ol class="toc"><li data-i="0"><span>01</span>Networking</li><li data-i="1"><span>02</span>Pórtico de ingreso</li><li data-i="2"><span>03</span>Plenaria</li><li data-i="3"><span>04</span>Kit de bienvenida</li><li data-i="4"><span>05</span>Photo opportunity</li><li data-i="5"><span>06</span>Brand box</li></ol>
+      <div class="bar" aria-hidden="true"><i></i></div>
+    </aside>
+    <div class="imgs"><div class="row one"><figure class="f" data-i="0"><div class="m"><img src="img/v2/meli-01.jpg" alt="Beyond The Tape — Networking" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>01 / 06</span>Networking</figcaption></figure></div><div class="row two"><figure class="f" data-i="1"><div class="m"><img src="img/v2/meli-02.jpg" alt="Beyond The Tape — Pórtico de ingreso" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>02 / 06</span>Pórtico de ingreso</figcaption></figure><figure class="f" data-i="2"><div class="m"><img src="img/v2/meli-03.jpg" alt="Beyond The Tape — Plenaria" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>03 / 06</span>Plenaria</figcaption></figure></div><div class="row one"><figure class="f" data-i="3"><div class="m"><img src="img/v2/meli-04.jpg" alt="Beyond The Tape — Kit de bienvenida" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>04 / 06</span>Kit de bienvenida</figcaption></figure></div><div class="row two"><figure class="f" data-i="4"><div class="m"><img src="img/v2/meli-05.jpg" alt="Beyond The Tape — Photo opportunity" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>05 / 06</span>Photo opportunity</figcaption></figure><figure class="f" data-i="5"><div class="m"><img src="img/v2/meli-06.jpg" alt="Beyond The Tape — Brand box" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>06 / 06</span>Brand box</figcaption></figure></div></div>
+  </div>
+</article>
+
+<article class="pj" id="p-loreal" data-n="04">
+  <div class="pj-in wrap">
+    <aside class="side">
+      <div class="side-top"><span class="pj-n">04</span><span class="lab">/ 11</span></div>
+      <span class="lab up">L’Oréal Professionnel</span>
+      <h3>Pro Inspiration</h3>
+      <p>The Art of Inspiring: evento internacional para estilistas con escenario, túnel de productos, ingreso, plenaria y corners de INOA y Keratin Alpha.</p>
+      <ul class="chips"><li>Evento internacional</li><li>Perú · 2026</li><li class="on">Dirección de arte</li></ul>
+      <ol class="toc"><li data-i="0"><span>01</span>Escenario · fotografía</li><li data-i="1"><span>02</span>Túnel de productos · fotografía</li><li data-i="2"><span>03</span>Ingreso · render</li><li data-i="3"><span>04</span>Corner INOA</li><li data-i="4"><span>05</span>Corner Keratin Alpha</li><li data-i="5"><span>06</span>Plenaria · render</li></ol>
+      <div class="bar" aria-hidden="true"><i></i></div>
+    </aside>
+    <div class="imgs"><div class="row one"><figure class="f" data-i="0"><div class="m"><img src="img/v2/loreal-01.jpg" alt="Pro Inspiration — Escenario · fotografía" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>01 / 06</span>Escenario · fotografía</figcaption></figure></div><div class="row two"><figure class="f" data-i="1"><div class="m"><img src="img/v2/loreal-02.jpg" alt="Pro Inspiration — Túnel de productos · fotografía" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>02 / 06</span>Túnel de productos · fotografía</figcaption></figure><figure class="f" data-i="2"><div class="m"><img src="img/v2/loreal-03.jpg" alt="Pro Inspiration — Ingreso · render" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>03 / 06</span>Ingreso · render</figcaption></figure></div><div class="row one"><figure class="f" data-i="3"><div class="m"><img src="img/v2/loreal-04.jpg" alt="Pro Inspiration — Corner INOA" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>04 / 06</span>Corner INOA</figcaption></figure></div><div class="row two"><figure class="f" data-i="4"><div class="m"><img src="img/v2/loreal-05.jpg" alt="Pro Inspiration — Corner Keratin Alpha" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>05 / 06</span>Corner Keratin Alpha</figcaption></figure><figure class="f" data-i="5"><div class="m"><img src="img/v2/loreal-06.jpg" alt="Pro Inspiration — Plenaria · render" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>06 / 06</span>Plenaria · render</figcaption></figure></div></div>
+  </div>
+</article>
+
+<article class="pj" id="p-ker" data-n="05">
+  <div class="pj-in wrap">
+    <aside class="side">
+      <div class="side-top"><span class="pj-n">05</span><span class="lab">/ 11</span></div>
+      <span class="lab up">Kérastase</span>
+      <h3>Le Village de Kérastase</h3>
+      <p>Holiday Experience: una villa navideña con estación de producto, atelier del regalo, Petite Pâtisserie y una postal Café de Noël.</p>
+      <ul class="chips"><li>Experiencia navideña</li><li>2026</li><li class="on">Supervisión de dirección de arte</li></ul>
+      <ol class="toc"><li data-i="0"><span>01</span>Vista general frontal</li><li data-i="1"><span>02</span>Vista general lateral</li><li data-i="2"><span>03</span>Estación de producto</li><li data-i="3"><span>04</span>Atelier del regalo</li><li data-i="4"><span>05</span>Petite Pâtisserie</li><li data-i="5"><span>06</span>Postal Café de Noël</li></ol>
+      <div class="bar" aria-hidden="true"><i></i></div>
+    </aside>
+    <div class="imgs"><div class="row one"><figure class="f" data-i="0"><div class="m"><img src="img/v2/ker-01.jpg" alt="Le Village de Kérastase — Vista general frontal" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>01 / 06</span>Vista general frontal</figcaption></figure></div><div class="row two"><figure class="f" data-i="1"><div class="m"><img src="img/v2/ker-02.jpg" alt="Le Village de Kérastase — Vista general lateral" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>02 / 06</span>Vista general lateral</figcaption></figure><figure class="f" data-i="2"><div class="m"><img src="img/v2/ker-03.jpg" alt="Le Village de Kérastase — Estación de producto" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>03 / 06</span>Estación de producto</figcaption></figure></div><div class="row one"><figure class="f" data-i="3"><div class="m"><img src="img/v2/ker-04.jpg" alt="Le Village de Kérastase — Atelier del regalo" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>04 / 06</span>Atelier del regalo</figcaption></figure></div><div class="row two"><figure class="f" data-i="4"><div class="m"><img src="img/v2/ker-05.jpg" alt="Le Village de Kérastase — Petite Pâtisserie" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>05 / 06</span>Petite Pâtisserie</figcaption></figure><figure class="f" data-i="5"><div class="m"><img src="img/v2/ker-06.jpg" alt="Le Village de Kérastase — Postal Café de Noël" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>06 / 06</span>Postal Café de Noël</figcaption></figure></div></div>
+  </div>
+</article>
+
+<article class="pj" id="p-euc" data-n="06">
+  <div class="pj-in wrap">
+    <aside class="side">
+      <div class="side-top"><span class="pj-n">06</span><span class="lab">/ 11</span></div>
+      <span class="lab up">Eucerin</span>
+      <h3>UV Generation · Skin Labs</h3>
+      <p>Activación de verano donde el recorrido pasa por diagnóstico facial, prueba de producto, zona de fotos y zona retail.</p>
+      <ul class="chips"><li>Activaciones</li><li>Perú · 2026</li><li class="on">Supervisión de dirección de arte</li></ul>
+      <ol class="toc"><li data-i="0"><span>01</span>Skin Labs · render</li><li data-i="1"><span>02</span>Zona de fotos · render</li><li data-i="2"><span>03</span>Zona de fotos · fotografía</li><li data-i="3"><span>04</span>Inauguración · fotografía</li><li data-i="4"><span>05</span>Zona retail · render</li><li data-i="5"><span>06</span>Zona retail · fotografía</li></ol>
+      <div class="bar" aria-hidden="true"><i></i></div>
+    </aside>
+    <div class="imgs"><div class="row one"><figure class="f" data-i="0"><div class="m"><img src="img/v2/euc-01.jpg" alt="UV Generation · Skin Labs — Skin Labs · render" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>01 / 06</span>Skin Labs · render</figcaption></figure></div><div class="row two"><figure class="f" data-i="1"><div class="m"><img src="img/v2/euc-03.jpg" alt="UV Generation · Skin Labs — Zona de fotos · render" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>02 / 06</span>Zona de fotos · render</figcaption></figure><figure class="f" data-i="2"><div class="m"><img src="img/v2/euc-f3.jpg" alt="UV Generation · Skin Labs — Zona de fotos · fotografía" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>03 / 06</span>Zona de fotos · fotografía</figcaption></figure></div><div class="row one"><figure class="f" data-i="3"><div class="m"><img src="img/v2/euc-f1.jpg" alt="UV Generation · Skin Labs — Inauguración · fotografía" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>04 / 06</span>Inauguración · fotografía</figcaption></figure></div><div class="row two"><figure class="f" data-i="4"><div class="m"><img src="img/v2/euc-06.jpg" alt="UV Generation · Skin Labs — Zona retail · render" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>05 / 06</span>Zona retail · render</figcaption></figure><figure class="f" data-i="5"><div class="m"><img src="img/v2/euc-f2.jpg" alt="UV Generation · Skin Labs — Zona retail · fotografía" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>06 / 06</span>Zona retail · fotografía</figcaption></figure></div></div>
+  </div>
+</article>
+
+<article class="pj" id="p-banbif" data-n="07">
+  <div class="pj-in wrap">
+    <aside class="side">
+      <div class="side-top"><span class="pj-n">07</span><span class="lab">/ 11</span></div>
+      <span class="lab up">BanBif · Comunicación interna</span>
+      <h3>Tu voz tiene poder</h3>
+      <p>Campaña interna para la encuesta de clima laboral GPTW: una identidad de estilo grafiti aplicada al key visual, piezas de escritorio y roll-ups para invitar a los colaboradores a opinar.</p>
+      <ul class="chips"><li>Comunicación interna</li><li>Perú · 2024</li><li class="on">Dirección de arte</li></ul>
+      <ol class="toc"><li data-i="0"><span>01</span>Key visual</li><li data-i="1"><span>02</span>Variante del key visual</li><li data-i="2"><span>03</span>Habladores de escritorio</li><li data-i="3"><span>04</span>Roll-up</li></ol>
+      <div class="bar" aria-hidden="true"><i></i></div>
+    </aside>
+    <div class="imgs"><div class="row one"><figure class="f" data-i="0"><div class="m"><img src="img/v2/banbif-01.jpg" alt="Tu voz tiene poder — Key visual" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>01 / 04</span>Key visual</figcaption></figure></div><div class="row two"><figure class="f" data-i="1"><div class="m"><img src="img/v2/banbif-02.jpg" alt="Tu voz tiene poder — Variante del key visual" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>02 / 04</span>Variante del key visual</figcaption></figure><figure class="f" data-i="2"><div class="m"><img src="img/v2/banbif-03.jpg" alt="Tu voz tiene poder — Habladores de escritorio" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>03 / 04</span>Habladores de escritorio</figcaption></figure></div><div class="row one"><figure class="f" data-i="3"><div class="m"><img src="img/v2/banbif-05.jpg" alt="Tu voz tiene poder — Roll-up" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>04 / 04</span>Roll-up</figcaption></figure></div></div>
+  </div>
+</article>
+<div class="divider wrap" id="branding"><span class="lab up">Branding &amp; digital</span><span class="lab">08 — 11</span></div>
+<article class="pj" id="p-balto" data-n="08">
+  <div class="pj-in wrap">
+    <aside class="side">
+      <div class="side-top"><span class="pj-n">08</span><span class="lab">/ 11</span></div>
+      <span class="lab up">Balto</span>
+      <h3>Una marca para los peludos</h3>
+      <p>Identidad, web, promociones, historias para redes y un personaje propio para una tienda de mascotas con adopción.</p>
+      <ul class="chips"><li>Branding</li><li>Identidad + web</li><li class="on">Branding y diseño digital</li></ul>
+      <ol class="toc"><li data-i="0"><span>01</span>Web en laptop</li><li data-i="1"><span>02</span>Identidad de marca</li><li data-i="2"><span>03</span>Promoción en móvil</li><li data-i="3"><span>04</span>Historias para redes</li><li data-i="4"><span>05</span>Diseño de personajes ilustrados</li></ol>
+      <div class="bar" aria-hidden="true"><i></i></div>
+    </aside>
+    <div class="imgs"><div class="row one"><figure class="f" data-i="0"><div class="m"><img src="img/v2/balto-01.jpg" alt="Una marca para los peludos — Web en laptop" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>01 / 05</span>Web en laptop</figcaption></figure></div><div class="row two"><figure class="f" data-i="1"><div class="m"><img src="img/v2/balto-02.jpg" alt="Una marca para los peludos — Identidad de marca" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>02 / 05</span>Identidad de marca</figcaption></figure><figure class="f" data-i="2"><div class="m"><img src="img/v2/balto-03.jpg" alt="Una marca para los peludos — Promoción en móvil" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>03 / 05</span>Promoción en móvil</figcaption></figure></div><div class="row one"><figure class="f" data-i="3"><div class="m"><img src="img/v2/balto-04.jpg" alt="Una marca para los peludos — Historias para redes" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>04 / 05</span>Historias para redes</figcaption></figure></div><div class="row one"><figure class="f" data-i="4"><div class="m"><img src="img/v2/balto-05.jpg" alt="Una marca para los peludos — Diseño de personajes ilustrados" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>05 / 05</span>Diseño de personajes ilustrados</figcaption></figure></div></div>
+  </div>
+</article>
+
+<article class="pj" id="p-mfb" data-n="09">
+  <div class="pj-in wrap">
+    <aside class="side">
+      <div class="side-top"><span class="pj-n">09</span><span class="lab">/ 11</span></div>
+      <span class="lab up">Men’s Fashion Box</span>
+      <h3>Identidad en cada formato</h3>
+      <p>E-commerce, campañas, registro de clientes e ilustraciones de marca para una tienda de moda masculina.</p>
+      <ul class="chips"><li>Branding</li><li>E-commerce + retail</li><li class="on">Diseño gráfico y audiovisual</li></ul>
+      <ol class="toc"><li data-i="0"><span>01</span>Render 3D de accesorio</li><li data-i="1"><span>02</span>E-commerce web y móvil</li><li data-i="2"><span>03</span>Campaña en tablet</li><li data-i="3"><span>04</span>Registro en laptop</li><li data-i="4"><span>05</span>Ilustración Zeus</li><li data-i="5"><span>06</span>Ilustración Poseidón</li></ol>
+      <div class="bar" aria-hidden="true"><i></i></div>
+    </aside>
+    <div class="imgs"><div class="row one"><figure class="f" data-i="0"><div class="m"><img src="img/v2/mfb-00.jpg" alt="Identidad en cada formato — Render 3D de accesorio" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>01 / 06</span>Render 3D de accesorio</figcaption></figure></div><div class="row two"><figure class="f" data-i="1"><div class="m"><img src="img/v2/mfb-01.jpg" alt="Identidad en cada formato — E-commerce web y móvil" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>02 / 06</span>E-commerce web y móvil</figcaption></figure><figure class="f" data-i="2"><div class="m"><img src="img/v2/mfb-02.jpg" alt="Identidad en cada formato — Campaña en tablet" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>03 / 06</span>Campaña en tablet</figcaption></figure></div><div class="row one"><figure class="f" data-i="3"><div class="m"><img src="img/v2/mfb-03.jpg" alt="Identidad en cada formato — Registro en laptop" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>04 / 06</span>Registro en laptop</figcaption></figure></div><div class="row two"><figure class="f" data-i="4"><div class="m"><img src="img/v2/mfb-zeus.jpg" alt="Identidad en cada formato — Ilustración Zeus" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>05 / 06</span>Ilustración Zeus</figcaption></figure><figure class="f" data-i="5"><div class="m"><img src="img/v2/mfb-poseidon.jpg" alt="Identidad en cada formato — Ilustración Poseidón" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>06 / 06</span>Ilustración Poseidón</figcaption></figure></div></div>
+  </div>
+</article>
+
+<article class="pj" id="p-tibio" data-n="10">
+  <div class="pj-in wrap">
+    <aside class="side">
+      <div class="side-top"><span class="pj-n">10</span><span class="lab">/ 11</span></div>
+      <span class="lab up">Nada Tibio</span>
+      <h3>Una voz propia en digital</h3>
+      <p>Un sistema de interfaz con modos frío y cálido, modo oscuro y una línea editorial clara.</p>
+      <ul class="chips"><li>Digital</li><li>Sistema de interfaz</li><li class="on">Diseño de interfaz</li></ul>
+      <ol class="toc"><li data-i="0"><span>01</span>Interfaz en tablet y móvil</li><li data-i="1"><span>02</span>Home del medio</li><li data-i="2"><span>03</span>Tipografía y paleta de color</li><li data-i="3"><span>04</span>Diseño responsive</li><li data-i="4"><span>05</span>Artículo en desktop</li><li data-i="5"><span>06</span>Dark mode</li></ol>
+      <div class="bar" aria-hidden="true"><i></i></div>
+    </aside>
+    <div class="imgs"><div class="row one"><figure class="f" data-i="0"><div class="m"><img src="img/v2/tibio-01.jpg" alt="Una voz propia en digital — Interfaz en tablet y móvil" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>01 / 06</span>Interfaz en tablet y móvil</figcaption></figure></div><div class="row two"><figure class="f" data-i="1"><div class="m"><img src="img/v2/tibio-03.jpg" alt="Una voz propia en digital — Home del medio" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>02 / 06</span>Home del medio</figcaption></figure><figure class="f" data-i="2"><div class="m"><img src="img/v2/tibio-04.jpg" alt="Una voz propia en digital — Tipografía y paleta de color" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>03 / 06</span>Tipografía y paleta de color</figcaption></figure></div><div class="row one"><figure class="f" data-i="3"><div class="m"><img src="img/v2/tibio-05.jpg" alt="Una voz propia en digital — Diseño responsive" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>04 / 06</span>Diseño responsive</figcaption></figure></div><div class="row two"><figure class="f" data-i="4"><div class="m"><img src="img/v2/tibio-06.jpg" alt="Una voz propia en digital — Artículo en desktop" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>05 / 06</span>Artículo en desktop</figcaption></figure><figure class="f" data-i="5"><div class="m"><img src="img/v2/tibio-07.jpg" alt="Una voz propia en digital — Dark mode" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>06 / 06</span>Dark mode</figcaption></figure></div></div>
+  </div>
+</article>
+
+<article class="pj" id="p-verdi" data-n="11">
+  <div class="pj-in wrap">
+    <aside class="side">
+      <div class="side-top"><span class="pj-n">11</span><span class="lab">/ 11</span></div>
+      <span class="lab up">Verdiaria · Eco Pet Shop</span>
+      <h3>Amor por los animales, respeto por la tierra</h3>
+      <p>Lanzamiento de una tienda eco para mascotas: identidad, web, empaques, tote bag y campaña en vía pública.</p>
+      <ul class="chips"><li>Branding</li><li>Identidad + campaña</li><li class="on">Branding y diseño visual</li></ul>
+      <ol class="toc"><li data-i="0"><span>01</span>Web en tablet</li><li data-i="1"><span>02</span>Tote bag</li><li data-i="2"><span>03</span>Publicidad exterior</li><li data-i="3"><span>04</span>Paradero publicitario</li><li data-i="4"><span>05</span>Póster cuidado responsable</li></ol>
+      <div class="bar" aria-hidden="true"><i></i></div>
+    </aside>
+    <div class="imgs"><div class="row one"><figure class="f" data-i="0"><div class="m"><img src="img/v2/verdi-01.jpg" alt="Amor por los animales, respeto por la tierra — Web en tablet" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>01 / 05</span>Web en tablet</figcaption></figure></div><div class="row two"><figure class="f" data-i="1"><div class="m"><img src="img/v2/verdi-03.jpg" alt="Amor por los animales, respeto por la tierra — Tote bag" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>02 / 05</span>Tote bag</figcaption></figure><figure class="f" data-i="2"><div class="m"><img src="img/v2/verdi-04.jpg" alt="Amor por los animales, respeto por la tierra — Publicidad exterior" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>03 / 05</span>Publicidad exterior</figcaption></figure></div><div class="row one"><figure class="f" data-i="3"><div class="m"><img src="img/v2/verdi-05.jpg" alt="Amor por los animales, respeto por la tierra — Paradero publicitario" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>04 / 05</span>Paradero publicitario</figcaption></figure></div><div class="row one"><figure class="f" data-i="4"><div class="m"><img src="img/v2/verdi-06.jpg" alt="Amor por los animales, respeto por la tierra — Póster cuidado responsable" loading="lazy" width="1500" height="1000"></div><figcaption class="lab"><span>05 / 05</span>Póster cuidado responsable</figcaption></figure></div></div>
+  </div>
+</article>
+  </section>
+
+  <section id="flujo" class="wrap blk">
+    <div class="sh"><h2>[ Flujo de trabajo ]</h2><span class="lab">IA + criterio</span></div>
+    <div class="flow">
+      <div class="step"><span class="lab">01</span><b>Brief</b></div>
+      <div class="step ai"><span class="lab">02</span><b>Propuesta con IA</b></div>
+      <div class="step"><span class="lab">03</span><b>Desarrollo del diseñador</b></div>
+      <div class="step"><span class="lab">04</span><b>Revisión y dirección de arte</b></div>
+      <div class="step"><span class="lab">05</span><b>Entrega</b></div>
+    </div>
+  </section>
+
+  <section id="marcas" class="blk">
+    <div class="sh wrap"><h2>[ Marcas con las que he trabajado ]</h2><span class="lab">+30 marcas</span></div>
+    <div class="marq"><ul><li><img src="img/logos/mercado-libre.png" alt="Mercado Libre" loading="lazy"></li><li><img src="img/logos/byd.png" alt="BYD" loading="lazy"></li><li><img src="img/logos/loreal.png" alt="L’Oréal" loading="lazy"></li><li><img src="img/logos/kerastase.png" alt="Kérastase" loading="lazy"></li><li><img src="img/logos/roche.png" alt="Roche" loading="lazy"></li><li><img src="img/logos/sanofi.png" alt="Sanofi" loading="lazy"></li><li><img src="img/logos/banbif.png" alt="BanBif" loading="lazy"></li><li><img src="img/logos/amaras.png" alt="Amarás" loading="lazy"></li><li><img src="img/logos/real-plaza.png" alt="Real Plaza" loading="lazy"></li><li><img src="img/logos/costeno.png" alt="Costeño" loading="lazy"></li><li aria-hidden="true"><img src="img/logos/mercado-libre.png" alt="" data-a="Mercado Libre" loading="lazy"></li><li aria-hidden="true"><img src="img/logos/byd.png" alt="" data-a="BYD" loading="lazy"></li><li aria-hidden="true"><img src="img/logos/loreal.png" alt="" data-a="L’Oréal" loading="lazy"></li><li aria-hidden="true"><img src="img/logos/kerastase.png" alt="" data-a="Kérastase" loading="lazy"></li><li aria-hidden="true"><img src="img/logos/roche.png" alt="" data-a="Roche" loading="lazy"></li><li aria-hidden="true"><img src="img/logos/sanofi.png" alt="" data-a="Sanofi" loading="lazy"></li><li aria-hidden="true"><img src="img/logos/banbif.png" alt="" data-a="BanBif" loading="lazy"></li><li aria-hidden="true"><img src="img/logos/amaras.png" alt="" data-a="Amarás" loading="lazy"></li><li aria-hidden="true"><img src="img/logos/real-plaza.png" alt="" data-a="Real Plaza" loading="lazy"></li><li aria-hidden="true"><img src="img/logos/costeno.png" alt="" data-a="Costeño" loading="lazy"></li></ul></div>
+  </section>
+
+  <section id="sobre-mi" class="wrap blk">
+    <div class="sh"><h2>[ Sobre mí ]</h2><span class="lab">Lima, Perú</span></div>
+    <div class="about">
+      <div>
+        <h2>Soy Franco.</h2>
+        <p>Lidero equipos creativos desde el concepto hasta la implementación. Docente de diseño e impulsor de la IA aplicada al flujo creativo.</p>
+        <div class="docs"><a class="pill" href="https://drive.google.com/file/d/1Q15Wlde6U4jkS3oKerg1nNEw_HRtGTmr/view?usp=sharing" target="_blank" rel="noopener">ver cv ↗</a><a class="pill" href="https://drive.google.com/file/d/1vmKyRsan0tveMP93Ewkk5_zZFTJJRSVX/view?usp=sharing" target="_blank" rel="noopener">ver portafolio ↗</a></div>
+      </div>
+      <div>
+      <span class="lab up tl-h">Experiencia</span>
+      <ul class="tl xp">
+        <li data-k="omen"><div><b>Grupo OMEN</b><small><span><em class="sq on"></em>Director de Arte · abr 2026 — hoy · 9 meses</span><span><em class="sq"></em>Diseñador Gráfico Sr. · nov 2023 — mar 2026 · 2 años 5 meses</span></small></div><div class="dur"><strong>3<u>años</u>2<u>meses</u></strong><span class="lab">2023 — hoy</span></div></li>
+        <li data-k="idat"><div><b>IDAT</b><small><span><em class="sq on"></em>Coordinador de cursos · oct 2026 — hoy · 3 meses</span><span><em class="sq"></em>Docente · may 2023 — nov 2026 · 3D, Branding y Diagramación</span></small></div><div class="dur"><strong>3<u>años</u>8<u>meses</u></strong><span class="lab">2023 — hoy</span></div></li>
+        <li data-k="mfb"><div><b>Men’s Fashion Box</b><small><span><em class="sq"></em>Diseñador gráfico y audiovisual · e-commerce, retail y punto de venta</span></small></div><div class="dur"><strong>3<u>años</u></strong><span class="lab">2021 — 2023</span></div></li>
+      </ul>
+      <span class="lab up tl-h f">Formación</span>
+      <ul class="tl">
+        <li data-k="ucal"><b>Maestría en Diseño</b><span class="lab">2027</span><small>UCAL · en curso</small></li>
+        <li data-k="upc"><b>Diseño Profesional Gráfico</b><span class="lab">2015 — 2020</span><small>Bachiller · UPC</small></li>
+        <li><b>Branding y Gestión de Marca</b><span class="lab">Diplomado</span><small>Toulouse Lautrec</small></li>
+      </ul>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer id="contacto"><div class="wrap">
+  <span class="lab up">¿Creamos algo juntos?</span>
+  <a class="talk" href="https://wa.me/message/OB4TK4BECC3FM1" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp"><h2>Hablemos.</h2><svg class="talk-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="contact">
+    <div><span class="lab">Correo</span><div class="v"><span id="mail">francoguimarey4@gmail.com</span><button class="copy" data-copy="mail" type="button">copiar</button></div></div>
+    <div><span class="lab">Teléfono</span><div class="v"><span id="tel">+51 986 722 129</span><button class="copy" data-copy="tel" type="button">copiar</button></div></div>
+    <div><span class="lab">Redes</span><div class="v"><a href="https://www.behance.net/francoguimarey" target="_blank" rel="noopener">Behance ↗</a><a href="https://www.linkedin.com/in/francoguimarey/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/disserne.design/" target="_blank" rel="noopener">Instagram ↗</a></div></div>
+  </div>
+  <div class="fine lab"><span>© 2026 Franco Guimarey</span><span>Lima, Perú</span><a href="#inicio">Volver arriba ↑</a></div>
+</div></footer>
+
+<script>
+(function(){
+  var c=document.getElementById('clock');
+  function tick(){try{c.textContent=new Date().toLocaleTimeString('es-PE',{timeZone:'America/Lima',hour12:false})}catch(e){c.textContent=new Date().toTimeString().slice(0,8)}}
+  tick();setInterval(tick,1000);
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+
+  /* vista previa del índice */
+  var peek=document.querySelector('.peek'),cache={},cur=null,tx=0,ty=0,x=0,y=0,raf=0;
+  [].slice.call(document.querySelectorAll('.rows a')).forEach(function(a){
+    var src=a.dataset.img;
+    a.addEventListener('mouseenter',function(){var im=cache[src];if(!im){im=new Image();im.src=src;im.alt='';peek.appendChild(im);cache[src]=im}
+      if(cur&&cur!==im)cur.classList.remove('on');im.classList.add('on');cur=im;peek.classList.add('on')});
+    a.addEventListener('mouseleave',function(){peek.classList.remove('on')});
+  });
+  addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;if(!raf)raf=requestAnimationFrame(mv)});
+  function mv(){raf=0;var w=peek.offsetWidth,h=peek.offsetHeight;x+=(tx-x)*(rm?1:.18);y+=(ty-y)*(rm?1:.18);
+    peek.style.transform='translate3d('+(cl(x+24,0,innerWidth-w)).toFixed(1)+'px,'+(cl(y-h/2,64,innerHeight-h)).toFixed(1)+'px,0)';
+    if(Math.abs(tx-x)>.5||Math.abs(ty-y)>.5)raf=requestAnimationFrame(mv)}
+
+  /* revelado de imágenes */
+  var figs=[].slice.call(document.querySelectorAll('.f'));
+  if('IntersectionObserver' in window&&!rm){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
+    figs.forEach(function(f){io.observe(f)});
+  }else figs.forEach(function(f){f.classList.add('in')});
+
+  /* ficha: imagen activa y progreso */
+  var pjs=[].slice.call(document.querySelectorAll('.pj')).map(function(pj){return{el:pj,imgs:pj.querySelector('.imgs'),figs:[].slice.call(pj.querySelectorAll('.f')),toc:[].slice.call(pj.querySelectorAll('.toc li')),bar:pj.querySelector('.bar i'),act:-1}});
+  var prog=document.querySelector('.prog');
+  var navs=[].slice.call(document.querySelectorAll('header nav a'));
+  var secs=['inicio','trabajo','sobre-mi','contacto'].map(function(id){return document.getElementById(id)});
+  var tk=false;
+  function frame(){tk=false;var vh=innerHeight,mid=vh*.5;
+    var de=document.documentElement;prog.style.transform='scaleX('+cl(scrollY/Math.max(1,de.scrollHeight-vh),0,1).toFixed(4)+')';
+    pjs.forEach(function(p){var r=p.imgs.getBoundingClientRect();if(r.bottom<-vh||r.top>vh*2)return;
+      p.bar.style.transform='scaleX('+cl((mid-r.top)/r.height,0,1).toFixed(3)+')';
+      var a=-1;p.figs.forEach(function(f){var fr=f.getBoundingClientRect();if(fr.top<mid+fr.height*.25)a=+f.dataset.i});
+      if(a!==p.act){p.toc.forEach(function(li,i){li.classList.toggle('on',i===a)});p.act=a}});
+    var on=0;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<mid)on=i});
+    navs.forEach(function(a,i){a.classList.toggle('on',i===on)});
+  }
+  function req(){if(!tk){tk=true;requestAnimationFrame(frame)}}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
+
+  document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.copy),t=el.textContent.trim();
+    var done=function(){b.textContent='copiado';setTimeout(function(){b.textContent='copiar'},1600)};
+    var sel=function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='seleccionado'};
+    try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}
+  })});
+})();
+</script>
+</body>
+</html>
